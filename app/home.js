@@ -9,7 +9,7 @@
   // Eigenes Aussehen für einzelne Apps: [Farbe, Bild aus icons/, 'logo' = mit Rand, 'zoom' = etwas größer, sonst in voller Höhe].
   // Ohne Eintrag zeigt eine Kachel das Symbol, das der TV für die App mitliefert, sonst ihren Namen.
   var LOOK = {tv: ['#3b4a5a']};
-  var C = window.CONFIG, $ = function (id) { return document.getElementById(id); };
+  var C = window.CONFIG, say = Sprache.text, $ = function (id) { return document.getElementById(id); };
   var apps = [], bar = [], lines = [], row = 0, at = 0, pill = 0, moving = false, hold = null, held = false, busy = false, noteTimer = null;
   var picking = false, pick = 0, hintTimer = null, song = null, songTimer = null;
   var sending = null, loaded = false, sure = false;
@@ -110,11 +110,12 @@
     $('stage').className = picking ? 'picking' : moving ? 'moving' : choosing ? 'choosing' : row === 1 ? 'low' : '';
     $('pick').querySelector('b').textContent = Scene.list()[pick].name;
     if (name) {
-      name.textContent = row === 0 && apps[at] ? apps[at].name + (gone(apps[at]) ? ' (ausgeblendet)' : '') : '';
+      name.textContent = row === 0 && apps[at] ? gone(apps[at]) ? say('hidden', apps[at].name) : apps[at].name : '';
       name.style.left = Math.round(middle) + 'px';
     }
     if (moving || picking || choosing) $('hint').className = '';
-    $('hint').textContent = picking ? sure ? 'Noch einmal Pfeil runter löscht dieses Foto' : 'Mit den Pfeilen wechseln, OK übernimmt, Zurück bricht ab' + (Scene.list()[pick].own ? ', runter löscht das Foto' : '') : moving ? 'Links und rechts verschiebt, runter blendet ' + (gone(apps[at]) ? 'wieder ein' : 'aus') + ', OK fertig' : choosing ? 'OK blendet die App ein oder aus, Zurück ist fertig' : row === 0 ? 'OK halten zum Verschieben und Ausblenden, Pfeil runter für HDMI und mehr' : '';
+    $('hint').textContent = picking ? say(sure ? 'hintDelete' : Scene.list()[pick].own ? 'hintPickOwn' : 'hintPick') : moving ? say(gone(apps[at]) ? 'hintMoveGone' : 'hintMove')
+      : choosing ? say('hintChoose') : row === 0 ? say('hintApps') : '';
   }
 
   /** Der Hinweis unten erscheint beim Hin- und Herbewegen und verschwindet gleich wieder. */
@@ -222,6 +223,7 @@
     } catch (e) { end(null); }
   }
 
+  // Der Name dient auch als Kennung und bleibt deshalb in jeder Sprache gleich
   function add(p) { C.photos.push({name: 'Foto ' + p.nr, file: URL.createObjectURL(p.bild), own: p.nr}); }
 
   function ownPhotos() {
@@ -238,7 +240,7 @@
       add({nr: nr, bild: blob});
       save('grund', 'foto:Foto ' + nr);
       paint();
-      note(ok ? 'Dein Foto ist jetzt der Hintergrund.' : 'Das Foto ist da, ließ sich aber nicht speichern.');
+      note(say(ok ? 'photoSet' : 'photoNotSaved'));
     });
   }
 
@@ -264,14 +266,14 @@
 
   function fromPhone(done) {
     done(true);
-    if (!TV.samsung) { note('Das geht nur auf dem TV.'); return; }
+    if (!TV.samsung) { note(say('onlyOnTv')); return; }
     $('code').textContent = '';
-    $('wait').textContent = 'Der Code kommt gleich.';
+    $('wait').textContent = say('codeSoon');
     $('send').className = 'show';
     sending = TV.receive(function (url) {
       $('code').innerHTML = QR.svg(url);
-      $('wait').textContent = 'Der Code gilt zehn Minuten. Mit Zurück geht es zur Startseite.';
-    }, function (blob) { closeSend(); arrived(blob); }, function () { closeSend(); note('Der TV kann gerade kein Foto annehmen.'); });
+      $('wait').textContent = say('codeReady');
+    }, function (blob) { closeSend(); arrived(blob); }, function () { closeSend(); note(say('noPhoto')); });
   }
 
   // --- Bedienung
@@ -289,7 +291,7 @@
     function done(ok) {
       clearTimeout(timer);
       busy = false;
-      if (!ok) { TV.tell(''); note(target.name + ' lässt sich gerade nicht öffnen.'); play(); }
+      if (!ok) { TV.tell(''); note(say('cannotOpen', target.name)); play(); }
     }
     if (row === 0) TV.launch(target, done); else target.open(done);
   }
@@ -319,7 +321,7 @@
     var a = apps[at], list = items('weg');
     if (gone(a)) save('weg', list.filter(function (id) { return id !== a.id; }));
     else if (apps.filter(function (b) { return !gone(b); }).length > 1) save('weg', list.concat(a.id));
-    else note('Eine App muss übrig bleiben.');
+    else note(say('oneApp'));
   }
 
   /** Blendet die Kachel aus, die gerade verschoben wird, oder wieder ein, wenn gerade alle zu sehen sind. */
@@ -390,25 +392,22 @@
 
   // --- Uhr und Wetter
 
-  var DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-  var MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-
   function clock() { return window.NOW ? new Date(window.NOW) : new Date(); }
 
   function tick() {
     if (document.hidden) return;
     var d = clock(), m = d.getMinutes();
     $('time').textContent = d.getHours() + ':' + (m < 10 ? '0' : '') + m;
-    $('day').textContent = DAYS[d.getDay()] + ', ' + d.getDate() + '. ' + MONTHS[d.getMonth()];
+    $('day').textContent = Sprache.date(d);
     forecast();
     paint();
   }
 
   function sky(code) {
-    return code === 0 ? 'klar' : code <= 2 ? 'leicht bewölkt' : code === 3 ? 'bedeckt' : code <= 48 ? 'Nebel'
-      : code <= 57 ? 'Nieselregen' : code === 61 ? 'leichter Regen' : code === 65 ? 'starker Regen' : code <= 67 ? 'Regen'
-      : code === 71 ? 'leichter Schneefall' : code === 75 ? 'starker Schneefall' : code <= 77 ? 'Schnee' : code <= 82 ? 'Schauer'
-      : code <= 86 ? 'Schneeschauer' : 'Gewitter';
+    return say(code === 0 ? 'clear' : code <= 2 ? 'fewClouds' : code === 3 ? 'overcast' : code <= 48 ? 'fog'
+      : code <= 57 ? 'drizzle' : code === 61 ? 'lightRain' : code === 65 ? 'heavyRain' : code <= 67 ? 'rain'
+      : code === 71 ? 'lightSnow' : code === 75 ? 'heavySnow' : code <= 77 ? 'snow' : code <= 82 ? 'showers'
+      : code <= 86 ? 'snowShowers' : 'storm');
   }
 
   function weather(w) {
@@ -457,11 +456,11 @@
       $('bar').textContent = '';
       // Oben Einstellen und Verwalten, unten die Eingänge und Umschalter
       var top = list.filter(function (b) { return !b.input; }), low = list.filter(function (b) { return b.input; });
-      top.splice(Math.max(0, top.length - 1), 0, {name: 'Apps auswählen', open: function (d) { view(false, true); d(true); }, stays: true});
-      top.push({name: 'Hintergrund', open: choose, stays: true}, {name: 'Foto vom Handy', open: fromPhone, stays: true});
-      if (C.music) low.push({name: musicOn() ? 'Musik aus' : 'Musik an', open: toggleMusic, stays: true});
-      low.push({name: 'Bildschirmschoner', open: function (d) { rest(true); d(true); }, stays: true});
-      if (all || items('weg').length) low.push({name: all ? 'Nur meine Apps' : 'Alle Apps zeigen', open: function (d) { view(!all, false); d(true); }, stays: true});
+      top.splice(Math.max(0, top.length - 1), 0, {name: say('chooseApps'), open: function (d) { view(false, true); d(true); }, stays: true});
+      top.push({name: say('background'), open: choose, stays: true}, {name: say('phonePhoto'), open: fromPhone, stays: true});
+      if (C.music) low.push({name: say(musicOn() ? 'musicOff' : 'musicOn'), open: toggleMusic, stays: true});
+      low.push({name: say('saver'), open: function (d) { rest(true); d(true); }, stays: true});
+      if (all || items('weg').length) low.push({name: say(all ? 'myApps' : 'allApps'), open: function (d) { view(!all, false); d(true); }, stays: true});
       bar = top.concat(low);
       lines = [];
       bar.forEach(function (b, i) {

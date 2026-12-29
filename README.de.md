@@ -1,4 +1,4 @@
-# Homelight
+# Couchlight
 
 [English](README.md) · **Deutsch**
 
@@ -29,12 +29,12 @@ Standardmäßig zeigt jede Kachel das Symbol, das der Fernseher für die jeweili
 
 ## Leistung
 
-- **Vorher:** Vom Einschalten dauerte es etwa 30 Sekunden, manchmal länger, bis Netflix startbar war (Schätzung des Besitzers, nicht gemessen). **Jetzt:** Nach dem Einschalten aus dem Standby ist die Startseite in rund 1,6 bis 6,4 Sekunden vorn (gemessen auf dem Test-TV), und die Apps stehen zur Auswahl. Das Hochfahren des Fernsehers selbst verkürzt Homelight nicht; nach einem Stromausfall dauert es länger.
+- **Vorher:** Vom Einschalten dauerte es etwa 30 Sekunden, manchmal länger, bis Netflix startbar war (Schätzung des Besitzers, nicht gemessen). **Jetzt:** Nach dem Einschalten aus dem Standby ist die Startseite in rund 1,6 bis 6,4 Sekunden vorn (gemessen auf dem Test-TV), und die Apps stehen zur Auswahl. Das Hochfahren des Fernsehers selbst verkürzt Couchlight nicht; nach einem Stromausfall dauert es länger.
 - Der lebendige Hintergrund läuft auf dem Test-TV (Baujahr 2019) mit 46–50 Bildern pro Sekunde, auch bei Regen oder Schnee.
 - Der Bildschirmschoner rechnet seine Unschärfe nur einmal statt in jedem Bild. Auf dem Test-TV öffnet er sich beim ersten Mal in etwa 0,4 Sekunden.
 - Es läuft nichts ohne Grund: ohne eingetragenen Ort baut die App keine Internetverbindung auf, und es gibt keine Werbung, kein Konto und keine Statistik.
 
-Homelight kann aber nicht abschalten, was der Fernseher selbst an Daten sammelt. Dafür musst du die Zustimmungen am TV ändern oder die betreffenden Server im Heimnetz sperren.
+Couchlight kann aber nicht abschalten, was der Fernseher selbst an Daten sammelt. Dafür musst du die Zustimmungen am TV ändern oder die betreffenden Server im Heimnetz sperren.
 
 ## Womit es getestet ist
 
@@ -59,7 +59,7 @@ Du brauchst [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting
    ```
 
    ```bash
-   tizen package -t wgt -s MEIN_PROFIL -- dist/Homelight.wgt
+   tizen package -t wgt -s MEIN_PROFIL -- dist/Couchlight.wgt
    ```
 
 4. Verbinde den TV und installiere die App. `TV_ADRESSE` ist die Adresse des TVs im Heimnetz, `TV_NAME` steht in der Ausgabe von `sdb devices`:
@@ -69,10 +69,10 @@ Du brauchst [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting
    ```
 
    ```bash
-   tizen install -n Homelight.wgt -t TV_NAME -- dist
+   tizen install -n Couchlight.wgt -t TV_NAME -- dist
    ```
 
-Für ein Update erhöhst du vorher die `version` in `app/config.xml`. Entfernen kannst du Homelight wie jede andere App.
+Für ein Update erhöhst du vorher die `version` in `app/config.xml`. Entfernen kannst du Couchlight wie jede andere App.
 
 Kommt nach dem Einschalten trotzdem Samsungs Ansicht oder die letzte App, schalte in den TV-Einstellungen „Smart Hub automatisch starten“ und „Letzte App automatisch starten“ aus.
 
@@ -92,6 +92,7 @@ Alles steht mit Erklärung in [`app/config.js`](app/config.js).
 
 | Eintrag | Bedeutung |
 |---|---|
+| `language` | Sprache der Oberfläche: `'de'` für Deutsch (Standard), `'en'` für Englisch |
 | `place` | Ort fürs Wetter, zum Beispiel `{name: 'Berlin', lat: 52.52, lon: 13.41}`. `null` schaltet das Wetter ab |
 | `first` | Apps, die anfangs vorn stehen |
 | `select` | App, die beim Start ausgewählt ist |
@@ -103,7 +104,7 @@ Alles steht mit Erklärung in [`app/config.js`](app/config.js).
 
 ## Datenschutz
 
-- Homelight sammelt nichts und hat keine Statistik.
+- Couchlight sammelt nichts und hat keine Statistik.
 - Ohne Ort geht die App nicht ins Internet. Mit Ort fragt sie das Wetter bei [Open-Meteo](https://open-meteo.com/) ab. Dabei werden die Koordinaten und wie bei jedem Abruf deine Internetadresse übertragen.
 - Fotos gehen direkt vom Handy zum TV und bleiben dort. Der Empfang ist nur offen, solange der QR-Code zu sehen ist, höchstens 10 Minuten. Die Übertragung im WLAN ist nicht verschlüsselt.
 - Der Hintergrunddienst schreibt ein kurzes Protokoll zur Fehlersuche, zum Beispiel wann welche App geöffnet wurde. Es bleibt auf dem TV.
@@ -111,9 +112,9 @@ Alles steht mit Erklärung in [`app/config.js`](app/config.js).
 ## Bekannte Grenzen
 
 - Direkt nach dem Einschalten kann kurz Samsungs Ansicht zu sehen sein. Nach einem Stromausfall dauert es länger, weil der TV erst hochfährt.
-- Die Home-Taste lässt sich mit dieser App nicht fest umbelegen. Homelight erkennt sie am Tastenton, das klappt nicht in jeder App.
+- Die Home-Taste lässt sich mit dieser App nicht fest umbelegen. Couchlight erkennt sie am Tastenton, das klappt nicht in jeder App.
 - Einmal hat sich der Test-TV neu gestartet, als er 5 Sekunden nach dem Ausschalten wieder eingeschaltet wurde. Die Ursache ist unbekannt.
-- Die Oberfläche gibt es bisher nur auf Deutsch.
+- Die Oberfläche gibt es nur auf Deutsch und Englisch. Umstellen kannst du sie mit `language` in `app/config.js`, Standard ist Deutsch.
 
 ## Aufbau
 
@@ -124,11 +125,12 @@ Alles steht mit Erklärung in [`app/config.js`](app/config.js).
 | `dienst.js` | Hintergrunddienst: Autostart, Home-Taste, Fotos |
 | `himmel.js`, `lebendig.js`, `scene.js` | Sonne, Mond, Wetter, Landschaft |
 | `schoner.js` | Bildschirmschoner |
+| `sprache.js` | alle Texte auf Deutsch und Englisch |
 | `tools/musik.py` | berechnet die Hintergrundmusik |
 
 ## Lizenz und Dank
 
-Homelight steht unter der [MIT-Lizenz](LICENSE). Darin stecken Teile oder Ideen aus:
+Couchlight steht unter der [MIT-Lizenz](LICENSE). Darin stecken Teile oder Ideen aus:
 
 - [Free My TV](https://github.com/simbasjungles/free-my-tv), MIT
 - [samsung-tizen-home-launcher](https://github.com/oghuzrustamli/samsung-tizen-home-launcher), MIT

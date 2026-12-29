@@ -44,7 +44,8 @@ function local(req, res) {
     send(res, 200, 'text/plain', 'ok');
   }
   else if (req.url === '/log') send(res, 200, 'application/json', JSON.stringify({node: process.version, front: front, act: act, screens: screens(), log: log}));
-  else if (req.url === '/neu') {
+  else if (req.url === '/neu' || req.url === '/neu/en') {
+    english = req.url === '/neu/en';
     share();
     code = crypto.randomBytes(5).toString('hex');
     photo = null;
@@ -79,9 +80,9 @@ function receive(req, res) {
 }
 
 function answer(req, res) {
-  if (!code || req.url !== '/' + code) send(res, 404, 'text/html; charset=utf-8', '<meta name="viewport" content="width=device-width"><p style="font:20px sans-serif;margin:40px 24px">Dieser Code gilt nicht mehr. Bitte am TV noch einmal „Foto vom Handy“ öffnen.');
+  if (!code || req.url !== '/' + code) send(res, 404, 'text/html; charset=utf-8', '<meta name="viewport" content="width=device-width"><p style="font:20px sans-serif;margin:40px 24px">' + words().expired);
   else if (req.method === 'POST') receive(req, res);
-  else send(res, 200, 'text/html; charset=utf-8', PAGE);
+  else send(res, 200, 'text/html; charset=utf-8', page());
 }
 
 function share() {
@@ -260,25 +261,35 @@ function exit() {
   inside = null;
 }
 
+// Texte der Seite, die sich auf dem Handy öffnet. Die Sprache nennt die Startseite beim Anfordern des Codes.
+var english = false, WORDS = {
+  de: {expired: 'Dieser Code gilt nicht mehr. Bitte am TV noch einmal „Foto vom Handy“ öffnen.', intro: 'Such ein Foto aus. Es geht direkt an den TV und nicht ins Internet.', send: 'An den TV senden', choose: 'Foto aussuchen', other: 'Anderes Foto', crop: 'So sieht es am TV aus. Mit dem Finger kannst du den Ausschnitt verschieben.', fits: 'So sieht es am TV aus.', broken: 'Dieses Foto kann der Browser nicht öffnen. Nimm bitte ein anderes.', sending: 'Wird gesendet …', done: 'Fertig. Schau auf den TV.', failed: 'Das hat nicht geklappt. Steht der Code noch auf dem TV? Dann versuch es noch einmal.', title: 'Foto für den TV', lang: 'de'},
+  en: {expired: 'This code has expired. Please open “Photo from phone” on the TV again.', intro: 'Choose a photo. It goes straight to the TV and not to the internet.', send: 'Send to the TV', choose: 'Choose a photo', other: 'Another photo', crop: 'This is how it looks on the TV. Drag with your finger to move the picture.', fits: 'This is how it looks on the TV.', broken: 'The browser cannot open this photo. Please choose another one.', sending: 'Sending …', done: 'Done. Look at the TV.', failed: 'That did not work. Is the code still on the TV? Then try again.', title: 'Photo for the TV', lang: 'en'}
+};
+
+function words() { return english ? WORDS.en : WORDS.de; }
+
+function page() { return PAGE.replace(/\{([a-z]+)\}/g, function (all, key) { return words()[key] || all; }); }
+
 var PAGE = [
-  '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foto für den TV</title><style>',
+  '<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><style>',
   '*{box-sizing:border-box;margin:0}body{min-height:100vh;padding:32px 20px;background:#14253a;color:#fff;font:18px/1.45 system-ui,sans-serif;max-width:560px;margin:0 auto}',
   'h1{font-size:30px;line-height:1.15;margin-bottom:20px}p{margin:14px 0}canvas{display:none;width:100%;border-radius:12px;touch-action:none;cursor:grab}',
   'label,button{display:block;width:100%;padding:17px;margin-top:14px;border:0;border-radius:30px;font:700 19px system-ui,sans-serif;text-align:center;cursor:pointer;background:#fff;color:#14253a}',
   'label.zwei{background:#2d435e;color:#fff}input{position:absolute;opacity:0;width:1px;height:1px}input:focus-visible+label,button:focus-visible{outline:3px solid #ffc94d;outline-offset:3px}button{display:none}button:disabled{opacity:.6}</style></head><body>',
-  '<h1>Foto für den TV</h1><canvas id="c" width="1920" height="1080"></canvas><p id="t" aria-live="polite">Such ein Foto aus. Es geht direkt an den TV und nicht ins Internet.</p>',
-  '<button id="s">An den TV senden</button><input id="f" type="file" accept="image/*"><label id="l" for="f">Foto aussuchen</label>',
+  '<h1>{title}</h1><canvas id="c" width="1920" height="1080"></canvas><p id="t" aria-live="polite">{intro}</p>',
+  '<button id="s">{send}</button><input id="f" type="file" accept="image/*"><label id="l" for="f">{choose}</label>',
   '<script>(function(){var $=function(i){return document.getElementById(i)},c=$("c"),g=c.getContext("2d"),img=null,x=.5,y=.5,p=null;',
   'function draw(){var k=Math.max(1920/img.naturalWidth,1080/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k;g.drawImage(img,(1920-w)*x,(1080-h)*y,w,h);return[w-1920,h-1080]}',
   '$("f").onchange=function(){var f=this.files[0];if(!f)return;var i=new Image,u=URL.createObjectURL(f);',
-  'i.onload=function(){img=i;x=y=.5;var r=draw();c.style.display="block";$("s").style.display="block";$("s").disabled=false;$("l").textContent="Anderes Foto";$("l").className="zwei";',
-  '$("t").textContent=r[0]>20||r[1]>20?"So sieht es am TV aus. Mit dem Finger kannst du den Ausschnitt verschieben.":"So sieht es am TV aus."};',
-  'i.onerror=function(){$("t").textContent="Dieses Foto kann der Browser nicht öffnen. Nimm bitte ein anderes."};i.src=u;this.value=""};',
+  'i.onload=function(){img=i;x=y=.5;var r=draw();c.style.display="block";$("s").style.display="block";$("s").disabled=false;$("l").textContent="{other}";$("l").className="zwei";',
+  '$("t").textContent=r[0]>20||r[1]>20?"{crop}":"{fits}"};',
+  'i.onerror=function(){$("t").textContent="{broken}"};i.src=u;this.value=""};',
   'c.onpointerdown=function(e){p=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=function(){p=null};',
   'c.onpointermove=function(e){if(!p||!img)return;var r=draw(),k=1920/c.clientWidth;if(r[0]>1)x=Math.max(0,Math.min(1,x-(e.clientX-p[0])*k/r[0]));if(r[1]>1)y=Math.max(0,Math.min(1,y-(e.clientY-p[1])*k/r[1]));p=[e.clientX,e.clientY];draw()};',
-  '$("s").onclick=function(){var b=this;b.disabled=true;$("t").textContent="Wird gesendet …";c.toBlob(function(d){var q=new XMLHttpRequest;q.open("POST",location.pathname);q.timeout=30000;',
-  'q.onload=function(){if(q.status===200){$("t").textContent="Fertig. Schau auf den TV.";b.style.display="none";$("l").style.display="none"}else bad()};',
-  'function bad(){b.disabled=false;$("t").textContent="Das hat nicht geklappt. Steht der Code noch auf dem TV? Dann versuch es noch einmal."}q.onerror=q.ontimeout=bad;q.send(d)},"image/jpeg",.88)}})()</script></body></html>'
+  '$("s").onclick=function(){var b=this;b.disabled=true;$("t").textContent="{sending}";c.toBlob(function(d){var q=new XMLHttpRequest;q.open("POST",location.pathname);q.timeout=30000;',
+  'q.onload=function(){if(q.status===200){$("t").textContent="{done}";b.style.display="none";$("l").style.display="none"}else bad()};',
+  'function bad(){b.disabled=false;$("t").textContent="{failed}"}q.onerror=q.ontimeout=bad;q.send(d)},"image/jpeg",.88)}})()</script></body></html>'
 ].join('');
 
 module.exports.onStart = open;

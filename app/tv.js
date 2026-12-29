@@ -5,6 +5,7 @@
  */
 var TV = (function () {
   'use strict';
+  var say = Sprache.text;
   var tizen = window.tizen, samsung = !!(tizen && tizen.application);
   // Baujahre 2017 und 2018: Netflix bleibt schwarz, wenn eine App es normal startet, und das Öffnen der
   // Einstellungen friert den TV ein.
@@ -134,17 +135,17 @@ var TV = (function () {
   /** Einstellungen und Samsungs Ansichten, dahinter die Eingänge (input): [{name, open(done), input}]. */
   function shortcuts(done) {
     if (!samsung) {
-      done(['Einstellungen', 'Samsung-Leiste', 'Apps installieren', 'Normales TV', 'HDMI 1', 'HDMI 2'].map(function (n, i) {
+      done([say('settings'), say('samsungBar'), say('getApps'), say('liveTv'), 'HDMI 1', 'HDMI 2'].map(function (n, i) {
         return {name: n, input: i > 2, open: function (d) { launch({name: n}, d); }};
       }));
       return;
     }
     sources(function (list) {
       var out = [];
-      if (!old) out.push({name: 'Einstellungen', open: settings});
-      out.push({name: 'Samsung-Leiste', open: function (d) { start(HUB, d); }});
-      out.push({name: 'Apps installieren', open: function (d) { start('com.samsung.tv.store', d); }});
-      if (window.CONFIG.tv) out.push({name: 'Normales TV', input: true, open: function (d) { show('TV', 1, d); }});
+      if (!old) out.push({name: say('settings'), open: settings});
+      out.push({name: say('samsungBar'), open: function (d) { start(HUB, d); }});
+      out.push({name: say('getApps'), open: function (d) { start('com.samsung.tv.store', d); }});
+      if (window.CONFIG.tv) out.push({name: say('liveTv'), input: true, open: function (d) { show('TV', 1, d); }});
       list.filter(function (s) { return s.type === 'HDMI'; })
         .sort(function (a, b) { return a.number - b.number; })
         .forEach(function (s) {
@@ -196,7 +197,7 @@ var TV = (function () {
     function broken() { if (!over) { over = true; fail(); } }
     function hello() {
       if (over) return;
-      ask('neu', 'text', function (r) {
+      ask(Sprache.english ? 'neu/en' : 'neu', 'text', function (r) {
         if (over) return;
         var url = '';
         try { url = JSON.parse(r).url; } catch (e) {}

@@ -11,8 +11,7 @@ var Scene = (function () {
     winter: null,  // lebendig, die Farben kommen aus lebendig.js
     meer: {sky: ['#3a3f7a', '#ffb27a'], sun: [960, 610, 120, '#ffe7ad'], hills: [], lake: ['#c9765f', '#1c2a55'], tree: ''}
   };
-  var NAMES = {auto: 'Automatisch nach Uhrzeit', morgen: 'Bergsee am Morgen', tag: 'Bergsee am Tag', abend: 'Bergsee am Abend', nacht: 'Bergsee bei Nacht',
-    polarlicht: 'Polarlicht', winter: 'Lebendig mit echtem Wetter', meer: 'Meer'};
+  var NAMES = ['auto', 'morgen', 'tag', 'abend', 'nacht', 'polarlicht', 'winter', 'meer'];
   var SHORE = 700, now = '';
 
   function random(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
@@ -137,8 +136,8 @@ var Scene = (function () {
 
   /** Alles, was man als Hintergrund wählen kann: [{id, name}]. */
   function list() {
-    return Object.keys(NAMES).map(function (id) { return {id: id, name: NAMES[id]}; })
-      .concat(photos().map(function (f) { return {id: 'foto:' + f.name, name: f.name, own: f.own}; }));
+    return NAMES.map(function (id) { return {id: id, name: Sprache.text(id)}; })
+      .concat(photos().map(function (f) { return {id: 'foto:' + f.name, name: f.own ? Sprache.text('photo', f.own) : f.name, own: f.own}; }));
   }
 
   function part(hour) { return hour < 5 || hour >= 21 ? 'nacht' : hour < 10 ? 'morgen' : hour < 17 ? 'tag' : 'abend'; }

@@ -1,5 +1,6 @@
 /* Einstellungen. Ohne Koordinaten bleibt das Wetter aus, und die App geht nie ins Internet. */
 window.CONFIG = {
+  language: 'de',           // Sprache der Oberfläche / interface language: 'de' = Deutsch, 'en' = English
   place: null,              // Ort fürs Wetter, z. B. {name: 'Berlin', lat: 52.52, lon: 13.41}. null = kein Wetter, Sonnenstand ungefähr für Süddeutschland
   first: ['tv', 'netflix', 'primevideo', 'crunchyroll', 'disney+', 'youtube', 'ardmediathek', 'zdf', 'spotify', 'appletv', 'joyn', 'rtl+', 'arte'], // diese Apps stehen anfangs vorn, in dieser Reihenfolge (Kleinbuchstaben, ohne Leerzeichen)
   select: 'netflix',        // diese App ist beim Start ausgewählt
