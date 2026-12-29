@@ -1,0 +1,17 @@
+dist/
+.DS_Store
+# Zertifikate, Schlüssel und Zugangsdaten nie hochladen
+*.p12
+*.pfx
+*.pem
+*.key
+*.pwd
+*.crt
+*.cer
+*passwort*
+*password*
+*token*
+author-signature.xml
+signature*.xml
+*.wgt
+*.tpk

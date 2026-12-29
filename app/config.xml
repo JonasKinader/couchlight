@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://tv-start.local/app" version="0.8.4" viewmodes="maximized">
+    <tizen:application id="TvStartDe1.Start" package="TvStartDe1" required_version="4.0"/>
+    <name>TV-Start</name>
+    <content src="index.html"/>
+    <icon src="icon.png"/>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <feature name="http://tizen.org/feature/web.service"/>
+    <access origin="https://api.open-meteo.com" subdomains="false"/>
+    <access origin="http://127.0.0.1:8001" subdomains="false"/>
+    <access origin="http://127.0.0.1:8080" subdomains="false"/>
+    <access origin="http://127.0.0.1:8135" subdomains="false"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/allow.bgservice" value="true"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.window"/>
+    <tizen:app-control>
+        <tizen:src name="index.html" reload="disable"/>
+        <tizen:operation name="http://tizen.org/appcontrol/operation/default"/>
+    </tizen:app-control>
+    <tizen:service id="TvStartDe1.Dienst" on-boot="true" auto-restart="true">
+        <tizen:content src="dienst.js"/>
+        <tizen:name>TV-Start Dienst</tizen:name>
+        <tizen:description>Nimmt Fotos vom Handy an und merkt, wenn in einer App Home gedrückt wird</tizen:description>
+    </tizen:service>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="enable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>
