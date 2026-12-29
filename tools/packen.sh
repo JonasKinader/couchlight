@@ -1,8 +1,8 @@
 #!/bin/bash
-# Packt den Ordner app zu dist/TV-Start.wgt. Danach noch mit dem eigenen Zertifikat signieren (siehe README).
+# Packt den Ordner app zu dist/Homelight.wgt. Danach noch mit dem eigenen Zertifikat signieren (siehe README).
 set -e
 cd "$(dirname "$0")/../app"
 mkdir -p ../dist
-rm -f ../dist/TV-Start.wgt
-zip -qrX ../dist/TV-Start.wgt . -x '.DS_Store' '*/.DS_Store'
-echo "Fertig: dist/TV-Start.wgt (noch nicht signiert)"
+rm -f ../dist/Homelight.wgt
+zip -qrX ../dist/Homelight.wgt . -x '.DS_Store' '*/.DS_Store'
+echo "Fertig: dist/Homelight.wgt (noch nicht signiert)"

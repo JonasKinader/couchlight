@@ -1,4 +1,4 @@
-# TV-Start
+# Homelight
 
 **English** · [Deutsch](README.de.md)
 
@@ -34,7 +34,7 @@ By default each tile uses the icon that the TV provides for the app. You can set
 - After switching on from standby, the home screen is in front within a few seconds.
 - Nothing runs without reason: with no location set the app makes no internet connection, and there are no ads, no account and no statistics.
 
-TV-Start cannot switch off what the TV itself collects. For that you have to change the consents on the TV or block the relevant servers in your network.
+Homelight cannot switch off what the TV itself collects. For that you have to change the consents on the TV or block the relevant servers in your network.
 
 ## Tested with
 
@@ -59,7 +59,7 @@ You need [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting-st
    ```
 
    ```bash
-   tizen package -t wgt -s MY_PROFILE -- dist/TV-Start.wgt
+   tizen package -t wgt -s MY_PROFILE -- dist/Homelight.wgt
    ```
 
 4. Connect to the TV and install the app. `TV_ADDRESS` is the address of the TV in your home network, `TV_NAME` is shown by `sdb devices`:
@@ -69,10 +69,10 @@ You need [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting-st
    ```
 
    ```bash
-   tizen install -n TV-Start.wgt -t TV_NAME -- dist
+   tizen install -n Homelight.wgt -t TV_NAME -- dist
    ```
 
-For an update, raise the `version` in `app/config.xml` first. You can remove TV-Start like any other app.
+For an update, raise the `version` in `app/config.xml` first. You can remove Homelight like any other app.
 
 If Samsung's own screen or the last app still appears after switching on, turn off "Autorun Smart Hub" and "Autorun Last App" in the TV settings.
 
@@ -103,7 +103,7 @@ Everything is in [`app/config.js`](app/config.js), with comments in German.
 
 ## Privacy
 
-- TV-Start collects nothing and has no analytics.
+- Homelight collects nothing and has no analytics.
 - Without a location, the app does not use the internet. With a location, it asks [Open-Meteo](https://open-meteo.com/) for the weather. This sends the coordinates and, as with any request, your IP address.
 - Photos go straight from the phone to the TV and stay there. The receiver is only open while the QR code is shown, for 10 minutes at most. The transfer within your Wi-Fi is not encrypted.
 - The background service keeps a short log for troubleshooting, for example when an app was opened. It stays on the TV.
@@ -111,7 +111,7 @@ Everything is in [`app/config.js`](app/config.js), with comments in German.
 ## Known limits
 
 - Samsung's own screen may appear briefly right after switching on. After a power cut it takes longer, because the TV has to boot first.
-- This app cannot permanently reassign the Home key. TV-Start detects it by its key sound, which does not work in every app.
+- This app cannot permanently reassign the Home key. Homelight detects it by its key sound, which does not work in every app.
 - The test TV once restarted itself when it was switched on again 5 seconds after being switched off. The cause is unknown.
 - The interface is only available in German so far.
 
@@ -128,7 +128,7 @@ Everything is in [`app/config.js`](app/config.js), with comments in German.
 
 ## License and credits
 
-TV-Start is released under the [MIT license](LICENSE). It contains parts of or ideas from:
+Homelight is released under the [MIT license](LICENSE). It contains parts of or ideas from:
 
 - [Free My TV](https://github.com/simbasjungles/free-my-tv), MIT
 - [samsung-tizen-home-launcher](https://github.com/oghuzrustamli/samsung-tizen-home-launcher), MIT

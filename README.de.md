@@ -1,4 +1,4 @@
-# TV-Start
+# Homelight
 
 [English](README.md) · **Deutsch**
 
@@ -34,7 +34,7 @@ Standardmäßig zeigt jede Kachel das Symbol, das der Fernseher für die jeweili
 - Nach dem Einschalten aus dem Standby ist die Startseite in wenigen Sekunden vorn.
 - Es läuft nichts ohne Grund: ohne eingetragenen Ort baut die App keine Internetverbindung auf, und es gibt keine Werbung, kein Konto und keine Statistik.
 
-TV-Start kann aber nicht abschalten, was der Fernseher selbst an Daten sammelt. Dafür musst du die Zustimmungen am TV ändern oder die betreffenden Server im Heimnetz sperren.
+Homelight kann aber nicht abschalten, was der Fernseher selbst an Daten sammelt. Dafür musst du die Zustimmungen am TV ändern oder die betreffenden Server im Heimnetz sperren.
 
 ## Womit es getestet ist
 
@@ -59,7 +59,7 @@ Du brauchst [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting
    ```
 
    ```bash
-   tizen package -t wgt -s MEIN_PROFIL -- dist/TV-Start.wgt
+   tizen package -t wgt -s MEIN_PROFIL -- dist/Homelight.wgt
    ```
 
 4. Verbinde den TV und installiere die App. `TV_ADRESSE` ist die Adresse des TVs im Heimnetz, `TV_NAME` steht in der Ausgabe von `sdb devices`:
@@ -69,10 +69,10 @@ Du brauchst [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting
    ```
 
    ```bash
-   tizen install -n TV-Start.wgt -t TV_NAME -- dist
+   tizen install -n Homelight.wgt -t TV_NAME -- dist
    ```
 
-Für ein Update erhöhst du vorher die `version` in `app/config.xml`. Entfernen kannst du TV-Start wie jede andere App.
+Für ein Update erhöhst du vorher die `version` in `app/config.xml`. Entfernen kannst du Homelight wie jede andere App.
 
 Kommt nach dem Einschalten trotzdem Samsungs Ansicht oder die letzte App, schalte in den TV-Einstellungen „Smart Hub automatisch starten“ und „Letzte App automatisch starten“ aus.
 
@@ -103,7 +103,7 @@ Alles steht mit Erklärung in [`app/config.js`](app/config.js).
 
 ## Datenschutz
 
-- TV-Start sammelt nichts und hat keine Statistik.
+- Homelight sammelt nichts und hat keine Statistik.
 - Ohne Ort geht die App nicht ins Internet. Mit Ort fragt sie das Wetter bei [Open-Meteo](https://open-meteo.com/) ab. Dabei werden die Koordinaten und wie bei jedem Abruf deine Internetadresse übertragen.
 - Fotos gehen direkt vom Handy zum TV und bleiben dort. Der Empfang ist nur offen, solange der QR-Code zu sehen ist, höchstens 10 Minuten. Die Übertragung im WLAN ist nicht verschlüsselt.
 - Der Hintergrunddienst schreibt ein kurzes Protokoll zur Fehlersuche, zum Beispiel wann welche App geöffnet wurde. Es bleibt auf dem TV.
@@ -111,7 +111,7 @@ Alles steht mit Erklärung in [`app/config.js`](app/config.js).
 ## Bekannte Grenzen
 
 - Direkt nach dem Einschalten kann kurz Samsungs Ansicht zu sehen sein. Nach einem Stromausfall dauert es länger, weil der TV erst hochfährt.
-- Die Home-Taste lässt sich mit dieser App nicht fest umbelegen. TV-Start erkennt sie am Tastenton, das klappt nicht in jeder App.
+- Die Home-Taste lässt sich mit dieser App nicht fest umbelegen. Homelight erkennt sie am Tastenton, das klappt nicht in jeder App.
 - Einmal hat sich der Test-TV neu gestartet, als er 5 Sekunden nach dem Ausschalten wieder eingeschaltet wurde. Die Ursache ist unbekannt.
 - Die Oberfläche gibt es bisher nur auf Deutsch.
 
@@ -128,7 +128,7 @@ Alles steht mit Erklärung in [`app/config.js`](app/config.js).
 
 ## Lizenz und Dank
 
-TV-Start steht unter der [MIT-Lizenz](LICENSE). Darin stecken Teile oder Ideen aus:
+Homelight steht unter der [MIT-Lizenz](LICENSE). Darin stecken Teile oder Ideen aus:
 
 - [Free My TV](https://github.com/simbasjungles/free-my-tv), MIT
 - [samsung-tizen-home-launcher](https://github.com/oghuzrustamli/samsung-tizen-home-launcher), MIT
