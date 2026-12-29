@@ -23,7 +23,7 @@ var TV = (function () {
   // Das laufende Fernsehprogramm, als Kachel wie eine App.
   var LIVE = {id: 'live', name: 'TV', icon: ''};
 
-  var SAMPLE = ['Filme', 'Serien', 'Mediathek', 'Musik', 'Sport', 'Kinder', 'Spiele'];
+  var SAMPLE = ['Netflix', 'Prime Video', 'Disney+', 'YouTube', 'Crunchyroll', 'ARD Mediathek', 'ZDF', 'Spotify', 'RTL+', 'WOW', 'Twitch'];
 
   function key(name) { return String(name).toLowerCase().replace(/[^a-z0-9+]/g, ''); }
 

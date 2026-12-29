@@ -1,129 +1,138 @@
 # TV-Start
 
-**Deutsch** · [English](README.en.md)
+**English** · [Deutsch](README.de.md)
 
-Eine ruhige, schnelle Startseite für Samsung-Fernseher mit Tizen: deine Apps, eine große Uhr und eine Landschaft, die sich nach Uhrzeit, Wetter und Mond richtet. Ohne Werbung und ohne Konto.
+A calm, fast home screen for Samsung TVs running Tizen: your apps, a large clock and a landscape that follows the time of day, the weather and the moon. No ads, no account.
 
-![Startseite an einem milden Tag](docs/tag-mild.jpg)
+![Home screen on a mild day](docs/tag-mild.jpg)
 
-| Hitze am Abend | Starker Regen |
+| Hot evening | Heavy rain |
 |---|---|
-| ![Abend bei 31 Grad](docs/abend-heiss.jpg) | ![Starker Regen](docs/starker-regen.jpg) |
-| **Schnee** | **Klare Nacht mit Polarlicht** |
-| ![Schneefall](docs/schnee.jpg) | ![Polarlicht](docs/polarlicht.jpg) |
-| **Knöpfe** | **Bildschirmschoner** |
-| ![Zwei Reihen Knöpfe](docs/knoepfe.jpg) | ![Bildschirmschoner](docs/bildschirmschoner.jpg) |
+| ![Evening at 31 degrees](docs/abend-heiss.jpg) | ![Heavy rain](docs/starker-regen.jpg) |
+| **Snow** | **Clear night with northern lights** |
+| ![Snowfall](docs/schnee.jpg) | ![Northern lights](docs/polarlicht.jpg) |
+| **Buttons** | **Screensaver** |
+| ![Two rows of buttons](docs/knoepfe.jpg) | ![Screensaver](docs/bildschirmschoner.jpg) |
 
-Die Bilder zeigen die Seite im Browser mit Beispiel-Apps. Auf dem TV erscheinen deine installierten Apps mit ihren eigenen Symbolen.
+The pictures show the page in a browser with sample apps. On the TV you see your installed apps with their own icons.
 
-Standardmäßig zeigt jede Kachel das Symbol, das der Fernseher für die jeweilige App mitbringt. Eigene Symbole und Farben kannst du in der `LOOK`-Tabelle in [`app/home.js`](app/home.js) eintragen: je App eine Hintergrundfarbe und, wenn du magst, eine Bilddatei im Ordner `app/icons/`. Fremde App-Logos sind aus rechtlichen Gründen nicht enthalten.
+By default each tile uses the icon that the TV provides for the app. You can set your own icons and colours in the `LOOK` table in [`app/home.js`](app/home.js): one background colour per app and, if you like, an image file in the `app/icons/` folder. Third-party app logos are not included for legal reasons.
 
-## Was es kann
+## Features
 
-- **Apps:** Reihenfolge ändern, Apps ausblenden und wieder einblenden
-- **Lebendiger Hintergrund:** Sonnenstand, Mondphase, Wolken, Regen und Schnee in mehreren Stärken, Nebel, Gewitter, Frost, Hitze und Polarlicht in klaren Nächten
-- **Weitere Hintergründe:** gezeichnete Motive oder ein eigenes Foto, das du per QR-Code vom Handy schickst
-- **Bildschirmschoner:** kommt nach 5 Minuten ohne Tastendruck
-- **Autostart:** erscheint nach dem Einschalten von selbst
-- **Eingänge:** Fernsehen und HDMI direkt von der Startseite
+- **Apps:** change the order, hide apps and bring them back
+- **Living background:** position of the sun, moon phase, clouds, rain and snow in several strengths, fog, thunderstorms, frost, heat, and northern lights on clear nights
+- **More backgrounds:** drawn scenes or your own photo, sent from your phone with a QR code
+- **Screensaver:** starts after 5 minutes without a key press
+- **Autostart:** appears by itself when the TV is switched on
+- **Inputs:** live TV and HDMI straight from the home screen
 
-## Womit es getestet ist
+## Performance
 
-Bisher nur mit **einem** Gerät: Samsung UE58RU7179 (Baujahr 2019, Tizen 5.0). Andere Modelle können funktionieren, das ist aber nicht geprüft. Besonders Autostart, Eingänge und die Home-Taste hängen vom Modell ab.
+- The living background runs at 46–50 frames per second on the test TV (2019 model), even with rain or snow.
+- The screensaver computes its blur only once, not every frame. On the test TV it opens in about 0.4 seconds the first time.
+- After switching on from standby, the home screen is in front within a few seconds.
+- Nothing runs without reason: with no location set the app makes no internet connection, and there are no ads, no account and no statistics.
 
-Benutzung auf eigene Gefahr. Das Projekt gehört nicht zu Samsung und wird nicht von Samsung unterstützt.
+TV-Start cannot switch off what the TV itself collects. For that you have to change the consents on the TV or block the relevant servers in your network.
 
-## Im Browser ansehen
+## Tested with
 
-Öffne `app/index.html` in Chrome. Pfeiltasten, Enter und Escape ersetzen die Fernbedienung. Es erscheinen Beispiel-Apps, die nichts öffnen.
+Only **one** device so far: Samsung UE58RU7179 (2019, Tizen 5.0). Other models may work, but nobody has checked. Autostart, inputs and the Home key in particular depend on the model.
 
-## Auf dem TV installieren
+Use at your own risk. This project is not affiliated with or supported by Samsung.
 
-Du brauchst [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/installing-tv-sdk.html) und musst am TV den [Entwicklermodus](https://developer.samsung.com/smarttv/develop/getting-started/using-sdk/tv-device.html) einschalten.
+## Try it in a browser
 
-1. Lege in Tizen Studio ein eigenes Zertifikat an. Bewahre es gut auf: Updates nimmt der TV nur mit demselben Zertifikat an. Lade es nie irgendwo hoch.
-2. Trag in `app/config.js` deinen Ort ein, wenn du Wetter möchtest.
-3. Packe und signiere die App. `MEIN_PROFIL` ist der Name deines Zertifikatprofils:
+Open `app/index.html` in Chrome. Arrow keys, Enter and Escape replace the remote. You see sample apps that do not open anything.
+
+## Install on the TV
+
+You need [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/installing-tv-sdk.html), and [developer mode](https://developer.samsung.com/smarttv/develop/getting-started/using-sdk/tv-device.html) switched on in the TV.
+
+1. Create your own certificate in Tizen Studio. Keep it safe: the TV only accepts updates signed with the same certificate. Never upload it anywhere.
+2. If you want weather, enter your location in `app/config.js`.
+3. Package and sign the app. `MY_PROFILE` is the name of your certificate profile:
 
    ```bash
    bash tools/packen.sh
    ```
 
    ```bash
-   tizen package -t wgt -s MEIN_PROFIL -- dist/TV-Start.wgt
+   tizen package -t wgt -s MY_PROFILE -- dist/TV-Start.wgt
    ```
 
-4. Verbinde den TV und installiere die App. `TV_ADRESSE` ist die Adresse des TVs im Heimnetz, `TV_NAME` steht in der Ausgabe von `sdb devices`:
+4. Connect to the TV and install the app. `TV_ADDRESS` is the address of the TV in your home network, `TV_NAME` is shown by `sdb devices`:
 
    ```bash
-   sdb connect TV_ADRESSE
+   sdb connect TV_ADDRESS
    ```
 
    ```bash
    tizen install -n TV-Start.wgt -t TV_NAME -- dist
    ```
 
-Für ein Update erhöhst du vorher die `version` in `app/config.xml`. Entfernen kannst du TV-Start wie jede andere App.
+For an update, raise the `version` in `app/config.xml` first. You can remove TV-Start like any other app.
 
-Kommt nach dem Einschalten trotzdem Samsungs Ansicht oder die letzte App, schalte in den TV-Einstellungen „Smart Hub automatisch starten“ und „Letzte App automatisch starten“ aus.
+If Samsung's own screen or the last app still appears after switching on, turn off "Autorun Smart Hub" and "Autorun Last App" in the TV settings.
 
-## Bedienung
+## Controls
 
-| Taste | Wirkung |
+| Key | What it does |
 |---|---|
-| Links, rechts | App auswählen |
-| OK | App öffnen |
-| OK halten | App verschieben, Pfeil runter blendet sie aus |
-| Pfeil runter | Knöpfe: Einstellungen, Hintergrund, HDMI und mehr |
-| Zurück | eine Ebene zurück, auf der Startseite ohne Wirkung |
+| Left, right | select an app |
+| OK | open the app |
+| Hold OK | move the app, down arrow hides it |
+| Down | buttons: settings, background, HDMI and more |
+| Back | one level back, does nothing on the home screen itself |
 
-## Einstellungen
+## Settings
 
-Alles steht mit Erklärung in [`app/config.js`](app/config.js).
+Everything is in [`app/config.js`](app/config.js), with comments in German.
 
-| Eintrag | Bedeutung |
+| Entry | Meaning |
 |---|---|
-| `place` | Ort fürs Wetter, zum Beispiel `{name: 'Berlin', lat: 52.52, lon: 13.41}`. `null` schaltet das Wetter ab |
-| `first` | Apps, die anfangs vorn stehen |
-| `select` | App, die beim Start ausgewählt ist |
-| `background` | Hintergrund zu Beginn, `'winter'` ist der lebendige |
-| `tv` | App für die Kachel TV, `''` ist das normale Fernsehen |
-| `music` | leise Musik, `''` schaltet sie ab |
-| `homeTone` | Home-Taste am Tastenton erkennen, `''` schaltet es ab |
-| `hidden` | App-Namen, die nie erscheinen sollen |
+| `place` | location for the weather, for example `{name: 'Berlin', lat: 52.52, lon: 13.41}`. `null` turns the weather off |
+| `first` | apps that come first in the beginning |
+| `select` | app that is selected at the start |
+| `background` | first background, `'winter'` is the living one |
+| `tv` | app behind the TV tile, `''` is normal live TV |
+| `music` | quiet music, `''` turns it off |
+| `homeTone` | detect the Home key by its key sound, `''` turns it off |
+| `hidden` | names of apps that should never appear |
 
-## Datenschutz
+## Privacy
 
-- TV-Start sammelt nichts und hat keine Statistik.
-- Ohne Ort geht die App nicht ins Internet. Mit Ort fragt sie das Wetter bei [Open-Meteo](https://open-meteo.com/) ab. Dabei werden die Koordinaten und wie bei jedem Abruf deine Internetadresse übertragen.
-- Fotos gehen direkt vom Handy zum TV und bleiben dort. Der Empfang ist nur offen, solange der QR-Code zu sehen ist, höchstens 10 Minuten. Die Übertragung im WLAN ist nicht verschlüsselt.
-- Der Hintergrunddienst schreibt ein kurzes Protokoll zur Fehlersuche, zum Beispiel wann welche App geöffnet wurde. Es bleibt auf dem TV.
+- TV-Start collects nothing and has no analytics.
+- Without a location, the app does not use the internet. With a location, it asks [Open-Meteo](https://open-meteo.com/) for the weather. This sends the coordinates and, as with any request, your IP address.
+- Photos go straight from the phone to the TV and stay there. The receiver is only open while the QR code is shown, for 10 minutes at most. The transfer within your Wi-Fi is not encrypted.
+- The background service keeps a short log for troubleshooting, for example when an app was opened. It stays on the TV.
 
-## Bekannte Grenzen
+## Known limits
 
-- Direkt nach dem Einschalten kann kurz Samsungs Ansicht zu sehen sein. Nach einem Stromausfall dauert es länger, weil der TV erst hochfährt.
-- Die Home-Taste lässt sich mit dieser App nicht fest umbelegen. TV-Start erkennt sie am Tastenton, das klappt nicht in jeder App.
-- Einmal hat sich der Test-TV neu gestartet, als er 5 Sekunden nach dem Ausschalten wieder eingeschaltet wurde. Die Ursache ist unbekannt.
-- Die Oberfläche gibt es bisher nur auf Deutsch.
+- Samsung's own screen may appear briefly right after switching on. After a power cut it takes longer, because the TV has to boot first.
+- This app cannot permanently reassign the Home key. TV-Start detects it by its key sound, which does not work in every app.
+- The test TV once restarted itself when it was switched on again 5 seconds after being switched off. The cause is unknown.
+- The interface is only available in German so far.
 
-## Aufbau
+## Structure
 
-| Datei | Aufgabe |
+| File | Purpose |
 |---|---|
-| `home.js`, `home.css` | Kacheln, Knöpfe, Bedienung |
-| `tv.js` | Verbindung zum TV: Apps, Eingänge, Einstellungen |
-| `dienst.js` | Hintergrunddienst: Autostart, Home-Taste, Fotos |
-| `himmel.js`, `lebendig.js`, `scene.js` | Sonne, Mond, Wetter, Landschaft |
-| `schoner.js` | Bildschirmschoner |
-| `tools/musik.py` | berechnet die Hintergrundmusik |
+| `home.js`, `home.css` | tiles, buttons, controls |
+| `tv.js` | connection to the TV: apps, inputs, settings |
+| `dienst.js` | background service: autostart, Home key, photos |
+| `himmel.js`, `lebendig.js`, `scene.js` | sun, moon, weather, landscape |
+| `schoner.js` | screensaver |
+| `tools/musik.py` | computes the background music |
 
-## Lizenz und Dank
+## License and credits
 
-TV-Start steht unter der [MIT-Lizenz](LICENSE). Darin stecken Teile oder Ideen aus:
+TV-Start is released under the [MIT license](LICENSE). It contains parts of or ideas from:
 
 - [Free My TV](https://github.com/simbasjungles/free-my-tv), MIT
 - [samsung-tizen-home-launcher](https://github.com/oghuzrustamli/samsung-tizen-home-launcher), MIT
-- Schrift [Figtree](https://github.com/erikdkennedy/figtree), SIL Open Font License
-- Wetterdaten von [Open-Meteo](https://open-meteo.com/), CC BY 4.0
+- [Figtree](https://github.com/erikdkennedy/figtree) typeface, SIL Open Font License
+- Weather data by [Open-Meteo](https://open-meteo.com/), CC BY 4.0
 
-Die Lizenztexte liegen in [`LICENSES`](LICENSES). Samsung und Tizen sind Marken ihrer Inhaber.
+The license texts are in [`LICENSES`](LICENSES). Samsung and Tizen are trademarks of their owners.
