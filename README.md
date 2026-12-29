@@ -29,9 +29,9 @@ By default each tile uses the icon that the TV provides for the app. You can set
 
 ## Performance
 
+- **Before:** it took about 30 seconds from switching on, sometimes longer, until Netflix could be started (the owner's estimate, not measured). **Now:** after switching on from standby, the home screen is in front in about 1.6 to 6.4 seconds (measured on the test TV), with the apps there to select. Homelight does not shorten the TV's own start-up; after a power cut it takes longer.
 - The living background runs at 46–50 frames per second on the test TV (2019 model), even with rain or snow.
 - The screensaver computes its blur only once, not every frame. On the test TV it opens in about 0.4 seconds the first time.
-- After switching on from standby, the home screen is in front within a few seconds.
 - Nothing runs without reason: with no location set the app makes no internet connection, and there are no ads, no account and no statistics.
 
 Homelight cannot switch off what the TV itself collects. For that you have to change the consents on the TV or block the relevant servers in your network.

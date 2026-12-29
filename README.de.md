@@ -29,9 +29,9 @@ Standardmäßig zeigt jede Kachel das Symbol, das der Fernseher für die jeweili
 
 ## Leistung
 
+- **Vorher:** Vom Einschalten dauerte es etwa 30 Sekunden, manchmal länger, bis Netflix startbar war (Schätzung des Besitzers, nicht gemessen). **Jetzt:** Nach dem Einschalten aus dem Standby ist die Startseite in rund 1,6 bis 6,4 Sekunden vorn (gemessen auf dem Test-TV), und die Apps stehen zur Auswahl. Das Hochfahren des Fernsehers selbst verkürzt Homelight nicht; nach einem Stromausfall dauert es länger.
 - Der lebendige Hintergrund läuft auf dem Test-TV (Baujahr 2019) mit 46–50 Bildern pro Sekunde, auch bei Regen oder Schnee.
 - Der Bildschirmschoner rechnet seine Unschärfe nur einmal statt in jedem Bild. Auf dem Test-TV öffnet er sich beim ersten Mal in etwa 0,4 Sekunden.
-- Nach dem Einschalten aus dem Standby ist die Startseite in wenigen Sekunden vorn.
 - Es läuft nichts ohne Grund: ohne eingetragenen Ort baut die App keine Internetverbindung auf, und es gibt keine Werbung, kein Konto und keine Statistik.
 
 Homelight kann aber nicht abschalten, was der Fernseher selbst an Daten sammelt. Dafür musst du die Zustimmungen am TV ändern oder die betreffenden Server im Heimnetz sperren.
