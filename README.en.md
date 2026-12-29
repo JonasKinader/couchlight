@@ -16,6 +16,8 @@ A calm, fast home screen for Samsung TVs running Tizen: your apps, a large clock
 
 The pictures show the page in a browser with sample apps. On the TV you see your installed apps with their own icons.
 
+By default each tile uses the icon that the TV provides for the app. You can set your own icons and colours in the `LOOK` table in [`app/home.js`](app/home.js): one background colour per app and, if you like, an image file in the `app/icons/` folder. Third-party app logos are not included for legal reasons.
+
 ## Features
 
 - **Apps:** change the order, hide apps and bring them back

@@ -16,6 +16,8 @@ Eine ruhige, schnelle Startseite für Samsung-Fernseher mit Tizen: deine Apps, e
 
 Die Bilder zeigen die Seite im Browser mit Beispiel-Apps. Auf dem TV erscheinen deine installierten Apps mit ihren eigenen Symbolen.
 
+Standardmäßig zeigt jede Kachel das Symbol, das der Fernseher für die jeweilige App mitbringt. Eigene Symbole und Farben kannst du in der `LOOK`-Tabelle in [`app/home.js`](app/home.js) eintragen: je App eine Hintergrundfarbe und, wenn du magst, eine Bilddatei im Ordner `app/icons/`. Fremde App-Logos sind aus rechtlichen Gründen nicht enthalten.
+
 ## Was es kann
 
 - **Apps:** Reihenfolge ändern, Apps ausblenden und wieder einblenden
